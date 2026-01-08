@@ -1,0 +1,229 @@
+
+{% style %}
+/* Fade-in animation on scroll */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.hero-banner {
+  position: relative;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-banner .hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.hero-banner .hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 2;
+}
+
+.hero-banner .hero-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 40px 20px;
+  width: 100%;
+  max-width: 1200px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-banner .hero-title {
+ font-family: 'Righteous', sans-serif;
+  font-size: clamp(48px, 8vw, 120px);
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  color: #fff;
+  text-align: center;
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 50px 70px;
+  border-radius: 20px;
+  display: inline-block;
+  margin: 0 auto 20px;
+}
+
+.hero-banner .hero-subtitle {
+  font-size: clamp(0.875rem, 1.8vw, 1rem);
+  line-height: 1.5;
+  margin: 0 auto 30px;
+  max-width: 650px;
+  font-weight: 400;
+}
+
+.hero-banner .hero-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 30px;
+  background: #5a6f5a;
+  color: #b8f5b8;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 200;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: all 0.3s ease;
+  margin-top: 15px;
+  max-width: fit-content;
+}
+
+.hero-banner .hero-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.hero-banner .hero-button svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.5;
+}
+
+@media (max-width: 768px) {
+  .hero-banner {
+    min-height: 500px;
+  }
+}
+{% endstyle %}
+
+<section class="hero-banner">
+  {% if section.settings.image %}
+    <img 
+      src="{{ section.settings.image | image_url: width: 2000 }}"
+      srcset="{{ section.settings.image | image_url: width: 600 }} 600w,
+              {{ section.settings.image | image_url: width: 1200 }} 1200w,
+              {{ section.settings.image | image_url: width: 2000 }} 2000w"
+      sizes="100vw"
+      alt="{{ section.settings.image.alt | escape }}"
+      class="hero-background"
+      loading="lazy"
+    >
+  {% endif %}
+  
+  <div class="hero-overlay"></div>
+  
+  <div class="hero-content">
+    {% if section.settings.title != blank %}
+      <h1 class="hero-title fade-in-on-scroll">{{ section.settings.title }}</h1>
+    {% endif %}
+    
+    {% if section.settings.subtitle != blank %}
+      <p class="hero-subtitle fade-in-on-scroll">{{ section.settings.subtitle }}</p>
+    {% endif %}
+    
+    {% if section.settings.button_text != blank %}
+      <a href="{{ section.settings.button_link }}" class="hero-button fade-in-on-scroll">
+        {{ section.settings.button_text }}
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </a>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Stride Together, Shape Tomorrow."
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "Ditch the gridlock and embrace the open road. Run, donate, or bring the vibe as we create pathways for a healthier, more connected community, one step at a time."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "NEWSLETTER"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Fade-in on scroll animation using Intersection Observer
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  // Observe all fade-in-on-scroll elements
+  const fadeElements = document.querySelectorAll('.fade-in-on-scroll');
+  fadeElements.forEach(element => {
+    observer.observe(element);
+  });
+});
+</script>

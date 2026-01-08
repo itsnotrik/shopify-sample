@@ -1,0 +1,44 @@
+<section class="custom-text-block">
+
+  <p>{{ section.settings.asdasdasd }}</p>
+
+  {% for block in section.blocks %}
+    <div class="block-item" {{ block.shopify_attributes }}>
+      {{ block.settings.my_html }}
+    </div>
+  {% endfor %}
+
+</section>
+
+{% schema %}
+{
+  "name": "Custom Text Block",
+  "settings": [
+    {
+      "type": "text",
+      "id": "asdasdasd",
+      "label": "Text",
+      "default": "This is section text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "html_block",
+      "name": "Block A",
+      "settings": [
+        {
+          "type": "html",
+          "id": "my_html",
+          "label": "Put my HTML here",
+          "default": "<p>Hello from block</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Text Block"
+    }
+  ]
+}
+{% endschema %}

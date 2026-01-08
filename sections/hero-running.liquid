@@ -1,0 +1,284 @@
+{% style %}
+/* Fade-in animation on scroll */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.hero-running {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-image: url({{ section.settings.bg_image | image_url }});
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 40, 80, 0.55);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-left: 60px;
+  padding-right: 60px;
+  padding-top: 30px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-weight: 600;
+}
+
+.hero-nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-right: 20px;
+  font-size: 16px;
+}
+
+.hero-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  background: rgba(0, 20, 50, 0.8);
+  padding: 30px 60px;
+  margin: 0 -60px 0 -60px;
+  gap: 40px;
+  width: calc(100% + 120px);
+}
+
+.hero-info {
+  font-size: 14px;
+  opacity: 0.9;
+  display: flex;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.hero-info strong {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 5px;
+}
+
+.hero-button a {
+  background: #6cff6c;
+  color: #003300;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+
+@media (max-width: 768px) {
+  .hero-content {
+    padding: 20px;
+  }
+
+  .hero-title {
+    font-size: 22px;
+  }
+
+  .hero-nav {
+    font-size: 14px;
+  }
+}
+{% endstyle %}
+
+<section class="hero-running">
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+
+    <!-- Top -->
+    <div class="hero-nav fade-in-on-scroll">
+      <div>
+        <a href="{{ section.settings.left_link }}">
+          {{ section.settings.left_text }}
+        </a>
+      </div>
+
+      <div class="hero-title">
+        {{ section.settings.title_line1 }}<br>
+        {{ section.settings.title_line2 }}
+      </div>
+
+      <div>
+        <a href="{{ section.settings.right_link }}">
+          {{ section.settings.right_text }}
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="hero-bottom fade-in-on-scroll">
+      <div class="hero-info">
+        <strong>Location</strong>
+        {{ section.settings.location }}<br><br>
+
+        <strong>Date</strong>
+        {{ section.settings.date }}<br><br>
+
+        <strong>Time</strong>
+        {{ section.settings.time }}
+      </div>
+
+      <div class="hero-button">
+        <a href="{{ section.settings.button_link }}">
+          {{ section.settings.button_text }}
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero – Running Event",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "left_text",
+      "label": "Left Menu Text",
+      "default": "Home"
+    },
+    {
+      "type": "url",
+      "id": "left_link",
+      "label": "Left Menu Link"
+    },
+    {
+      "type": "text",
+      "id": "title_line1",
+      "label": "Title Line 1",
+      "default": "Running for"
+    },
+    {
+      "type": "text",
+      "id": "title_line2",
+      "label": "Title Line 2",
+      "default": "Change"
+    },
+    {
+      "type": "text",
+      "id": "right_text",
+      "label": "Right Menu Text",
+      "default": "About Us / Events"
+    },
+    {
+      "type": "url",
+      "id": "right_link",
+      "label": "Right Menu Link"
+    },
+    {
+      "type": "text",
+      "id": "location",
+      "label": "Location",
+      "default": "Green Bay Trail, Glencoe, IL"
+    },
+    {
+      "type": "text",
+      "id": "date",
+      "label": "Date",
+      "default": "May 12, 2025"
+    },
+    {
+      "type": "text",
+      "id": "time",
+      "label": "Time",
+      "default": "6AM – NOON"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "REGISTER"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Running Event"
+    }
+  ]
+}
+{% endschema %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Fade-in on scroll animation using Intersection Observer
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  // Observe all fade-in-on-scroll elements
+  const fadeElements = document.querySelectorAll('.fade-in-on-scroll');
+  fadeElements.forEach(element => {
+    observer.observe(element);
+  });
+});
+</script>

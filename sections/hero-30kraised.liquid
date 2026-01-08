@@ -1,0 +1,336 @@
+
+{% style %}
+  /* Fade-in animation on scroll */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .fade-in-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-in-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+    animation: fadeInUp 0.8s ease forwards;
+  }
+
+  .hero-event-section {
+    position: relative;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-event-bg-split {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    z-index: 0;
+  }
+
+  .hero-event-bg-left {
+    width: 50%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+  }
+
+  .hero-event-bg-left::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+  }
+
+  .hero-event-bg-right {
+    width: 50%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+  }
+
+  .hero-event-bg-right::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+  }
+
+  .hero-event-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .hero-event-left {
+    flex: 1;
+  }
+
+  .hero-event-title {
+    font-size: 80px;
+    font-weight: 900;
+    color: white;
+    line-height: 1;
+    margin: 0 0 20px 0;
+    text-transform: uppercase;
+    font-family: 'Arial Black', sans-serif;
+  }
+
+  .hero-event-subtitle {
+    font-size: 16px;
+    color: white;
+    margin: 20px 0;
+    font-weight: 400;
+  }
+
+  .hero-event-button {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #7cb342;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+  }
+
+  .hero-event-button:hover {
+    background-color: #689f38;
+    transform: translateY(-2px);
+  }
+
+  .hero-event-right {
+    flex: 1;
+    text-align: right;
+  }
+
+  .hero-event-right-title {
+    font-size: 80px;
+    font-weight: 900;
+    color: white;
+    line-height: 1.1;
+    margin: 0 0 20px 0;
+    text-transform: capitalize;
+    font-family: 'Arial Black', sans-serif;
+  }
+
+  .hero-event-right-text {
+    font-size: 16px;
+    color: white;
+    margin: 20px 0 30px 0;
+  }
+
+  .hero-event-newsletter-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 30px;
+    background-color: transparent;
+    color: white;
+    text-decoration: none;
+    border: 2px solid #7cb342;
+    border-radius: 25px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+  }
+
+  .hero-event-newsletter-button:hover {
+    background-color: #7cb342;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 768px) {
+    .hero-event-content {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .hero-event-title,
+    .hero-event-right-title {
+      font-size: 48px;
+    }
+
+    .hero-event-right {
+      text-align: center;
+    }
+  }
+{% endstyle %}
+
+<section class="hero-event-section">
+  <div class="hero-event-bg-split">
+    <div class="hero-event-bg-left" 
+         style="background-image: url('{{ section.settings.background_image_left | image_url: width: 1500 }}');">
+    </div>
+    <div class="hero-event-bg-right" 
+         style="background-image: url('{{ section.settings.background_image_right | image_url: width: 1500 }}');">
+    </div>
+  </div>
+
+  <div class="hero-event-content">
+    <div class="hero-event-left fade-in-on-scroll">
+      <h1 class="hero-event-title">{{ section.settings.left_title }}</h1>
+      <p class="hero-event-subtitle">{{ section.settings.left_subtitle }}</p>
+      {% if section.settings.button_text != blank %}
+        <a href="{{ section.settings.button_link }}" class="hero-event-button">
+          {{ section.settings.button_text }}
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="hero-event-right fade-in-on-scroll">
+      <h2 class="hero-event-right-title">{{ section.settings.right_title }}</h2>
+      <p class="hero-event-right-text">{{ section.settings.right_text }}</p>
+      {% if section.settings.newsletter_text != blank %}
+        <a href="{{ section.settings.newsletter_link }}" class="hero-event-newsletter-button">
+          {{ section.settings.newsletter_text }}
+          <span>→</span>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Event Section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_left",
+      "label": "Left Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_right",
+      "label": "Right Background Image"
+    },
+    {
+      "type": "header",
+      "content": "Left Content"
+    },
+    {
+      "type": "text",
+      "id": "left_title",
+      "label": "Title",
+      "default": "30K Raised"
+    },
+    {
+      "type": "text",
+      "id": "left_subtitle",
+      "label": "Subtitle",
+      "default": "By North Shore residents"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "ABOUT US"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Right Content"
+    },
+    {
+      "type": "text",
+      "id": "right_title",
+      "label": "Title",
+      "default": "Don't Miss a Step"
+    },
+    {
+      "type": "text",
+      "id": "right_text",
+      "label": "Description",
+      "default": "Get the latest updates and details about the event."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_text",
+      "label": "Newsletter Button Text",
+      "default": "NEWSLETTER"
+    },
+    {
+      "type": "url",
+      "id": "newsletter_link",
+      "label": "Newsletter Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Event Section"
+    }
+  ]
+}
+{% endschema %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Fade-in on scroll animation using Intersection Observer
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  // Observe all fade-in-on-scroll elements
+  const fadeElements = document.querySelectorAll('.fade-in-on-scroll');
+  fadeElements.forEach(element => {
+    observer.observe(element);
+  });
+});
+</script>

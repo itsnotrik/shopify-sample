@@ -1,0 +1,87 @@
+
+<style>
+  .swiper {
+    width: 100%;
+    height: 400px;
+  }
+
+  .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    background: #444;
+    color: #fff;
+  }
+
+  .swiper-pagination-progressbar {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    top: 0;
+  }
+
+  .swiper-pagination-progressbar-fill {
+    background: #00bcd4;
+  }
+</style>
+
+<div class="swiper mySwiper-{{ section.id }}">
+  <div class="swiper-wrapper">
+    {% for block in section.blocks %}
+      <div class="swiper-slide">
+        {{ block.settings.slide_text }}
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="swiper-button-next"></div>
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-pagination"></div>
+</div>
+
+
+
+<script>
+
+  document.addEventListener("DOMContentLoaded", function () {
+    new Swiper(".mySwiper-{{ section.id }}", {
+      slidesPerView: 1,
+      speed: 600,
+
+      pagination: {
+        el: ".mySwiper-{{ section.id }} .swiper-pagination",
+        type: "progressbar",
+      },
+
+      navigation: {
+        nextEl: ".mySwiper-{{ section.id }} .swiper-button-next",
+        prevEl: ".mySwiper-{{ section.id }} .swiper-button-prev",
+      },
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Swiper Progress Slider",
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "text",
+          "id": "slide_text",
+          "label": "Slide text",
+          "default": "Slide content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Swiper Progress Slider"
+    }
+  ]
+}
+{% endschema %}
